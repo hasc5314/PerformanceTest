@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bewerte, erkenne } from '../bewertung.js';
+import { bewerte, erkenne, rate } from '../bewertung.js';
 
 const gut = { down: 240, up: 38, ping: 18, jit: 2, last: 35, vdown: 250, verb: 'LAN-Kabel' };
 
@@ -36,4 +36,11 @@ test('Anbieter und VPN', () => {
   assert.equal(e('NetCologne GmbH').vpn, 'nein');
   assert.equal(e('Swisscom AG', 'CH').vpn, 'ja');
   assert.equal(e('Unbekannt GmbH').vpn, 'unklar');
+});
+
+test('Tempo zählt einen Stillstand am Ende mit', () => {
+  const start = [0, 0], basis = [2000, 1e6];
+  assert.equal(rate(start, basis, [7900, 6.9e6], 8000), 8);
+  assert.equal(rate(start, basis, [5000, 7e6], 8000), 8);
+  assert.equal(rate(start, null, [900, 1e6], 1000).toFixed(2), '8.89');
 });

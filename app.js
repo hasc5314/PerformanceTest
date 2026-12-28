@@ -1,4 +1,4 @@
-import { bewerte, erkenne, WORT } from './bewertung.js';
+import { bewerte, erkenne, rate, WORT } from './bewertung.js';
 
 // Als Claude-Artefakt sind fremde Server gesperrt. Dort wird nur gegen eigene Dateien gemessen, ohne Upload.
 const IM_ARTEFAKT = !!window.claude || /claude|\.frame\./.test(location.hostname);
@@ -61,12 +61,11 @@ async function lauf(feld, stroeme, limit, uebertrage) {
     zeichne();
     if (fehler || d >= grenze.dauer || bytes >= limit) fertig = true;
   }
-  const ende = letzter, summe = bytes;
+  const ende = letzter, schluss = performance.now(), summe = bytes;
   ab.abort(); await Promise.all(alle); await Promise.race([pings, warte(1500)]);
   if (fehler) throw fehler;
   if (!ende) throw Error('Es kamen keine Daten an');
-  const [bt, bb] = basis && ende[0] - basis[0] > 500 ? basis : [t0, 0];
-  return { mbit: (ende[1] - bb) * 8 / (ende[0] - bt) / 1000, last: median(latenz), mb: summe / 1e6 };
+  return { mbit: rate([t0, 0], basis, ende, schluss), last: median(latenz), mb: summe / 1e6 };
 }
 const herunter = () => lauf('down', 4, grenze.down, async (zaehle, signal) => {
   const u = adresse(ZIEL.down), r = pruefe(await fetch(u, { cache: 'no-store', signal })), leser = r.body.getReader();

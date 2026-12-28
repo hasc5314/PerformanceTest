@@ -92,3 +92,11 @@ export function erkenne(meta, zeitzone = '') {
   }
   return { org, anbieter, ort, land, vpn, text };
 }
+
+// Tempo in Mbit/s aus Zählerständen [Zeit in ms, Bytes]. Gerechnet wird ab dem Ende der Anlaufphase bis zum letzten Eintrag.
+// Kam danach länger als eine Sekunde nichts mehr an, zählt der Stillstand mit.
+export function rate(start, basis, letzter, schluss) {
+  const ende = schluss - letzter[0] > 1000 ? schluss : letzter[0];
+  const [t, bytes] = basis && ende - basis[0] > 500 ? basis : start;
+  return (letzter[1] - bytes) * 8 / (ende - t) / 1000;
+}
