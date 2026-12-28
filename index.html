@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Internet-Speedtest schieber.info</title>
+<meta name="claude:search" content="Internet-Speedtest für schieber.info. Misst Download, Upload, Latenz, Jitter und Latenz unter Last, erklärt, ob die Werte gut sind, erkennt Anbieter und ungefähren Ort und speichert alles nur auf dem eigenen Gerät. Papierfarbener Grund mit Grün und Kupfer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Internet-Speedtest mit verständlicher Bewertung. Ergebnisse bleiben auf deinem Gerät.">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="in"><a href="https://schieber.info">SCHIEBER<span>.info</span></a><span class="mut">Speedtest</span></div></header>
+<main>
+<div id="anschluss"><div class="in">
+  <div id="kurz" hidden><dl id="kurz-liste"></dl><button id="aendern" class="leise">Ändern</button></div>
+  <form id="formular" autocomplete="off">
+    <strong>Dein Anschluss</strong> <span class="mut">Einmal eintragen, dann stehen die Angaben immer hier.</span>
+    <div class="felder">
+      <label>Anbieter<select id="anbieter"></select></label>
+      <label>Verbindung<select id="verb"><option>WLAN</option><option>LAN-Kabel</option><option>Mobilfunk</option></select></label>
+      <label>Technik<select id="technik"><option>Weiß ich nicht</option><option>DSL</option><option>Kabel</option><option>Glasfaser</option><option>Mobilfunk</option></select></label>
+      <label>Download laut Vertrag<input id="vdown" type="number" min="1" inputmode="numeric" placeholder="Mbit/s"></label>
+      <label>Upload laut Vertrag<input id="vup" type="number" min="1" inputmode="numeric" placeholder="Mbit/s"></label>
+      <label>Postleitzahl<input id="plz" inputmode="numeric" maxlength="5" placeholder="z. B. 12345"></label>
+    </div>
+    <div class="reihe"><button type="submit" id="merken">Auf diesem Gerät merken</button><button type="button" id="nichtmerken" class="leise">Nur für jetzt</button><span class="mut">Mit „Merken“ bleiben auch deine Messungen gespeichert, nur in diesem Browser.</span></div>
+  </form>
+  <p id="ip" class="mut" role="status"></p>
+</div></div>
+
+<div id="test"><div class="in">
+  <div class="top"><div><h1>Wie gut ist dein Internet?</h1><p class="mut" id="umfang" style="margin:8px 0 0"></p></div><button id="start">Test starten</button></div>
+  <svg id="kurve" role="img" aria-label="Verlauf der gemessenen Geschwindigkeit"></svg>
+  <p id="stand" role="status">Bereit. Noch nichts gemessen.</p>
+  <div class="werte">
+    <div><span>Download</span><strong id="w-down">–</strong> <small>Mbit/s</small></div>
+    <div><span>Upload</span><strong id="w-up">–</strong> <small id="up-hin">Mbit/s</small></div>
+    <div><span>Latenz</span><strong id="w-ping">–</strong> <small>ms</small></div>
+    <div><span>Jitter</span><strong id="w-jit">–</strong> <small>ms</small></div>
+    <div><span>Latenz unter Last</span><strong id="w-last">–</strong> <small>ms</small></div>
+  </div>
+</div></div>
+
+<section id="bewertung" hidden><div class="in">
+  <h2 id="b-titel"></h2><p id="b-text"></p><div id="b-zeilen"></div><div id="zwecke"></div>
+  <p class="mut" style="margin-top:16px">Richtwerte. 15 Mbit/s im Download, 5 Mbit/s im Upload und 150 ms Latenz sind die Grenzen der <a href="https://bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Versorgung/start.html" target="_blank" rel="noopener">Grundversorgung</a>. Die übrigen Stufen sind eigene Einschätzungen.</p>
+</div></section>
+
+<section class="fl"><div class="in zwei">
+  <div><h2>Deine Messungen</h2><div id="verlauf"></div>
+    <div class="reihe" style="margin-top:14px"><button id="kopie-csv" class="leise">Als CSV kopieren</button><button id="weg" class="leise">Alles löschen</button></div><p class="mut" id="v-stand" role="status" style="margin-top:8px"></p></div>
+  <div><h2>Automatisch wiederholen</h2>
+    <p>Läuft, solange diese Seite offen ist. Im Hintergrund bremsen Browser die Uhr, auf dem Handy stoppt die Serie bei gesperrtem Bildschirm.</p>
+    <div class="reihe"><label>Abstand<select id="takt"><option value="15">15 Minuten</option><option value="30">30 Minuten</option><option value="60" selected>60 Minuten</option></select></label><button id="serie" class="leise" style="align-self:end">Serie starten</button></div>
+    <p class="mut" id="serie-stand" role="status" style="margin-top:10px"></p></div>
+</div></section>
+
+<section><div class="in zwei">
+  <div><h2>Störung melden</h2>
+    <p>Ein Ticket kannst nur du selbst beim Anbieter aufmachen. Der Text nimmt deine letzte Messung, du musst ihn nur einfügen.</p>
+    <label>Meldetext<textarea id="text" readonly></textarea></label>
+    <div class="reihe" style="margin-top:12px"><button id="kopie">Text kopieren</button><a id="plink" target="_blank" rel="noopener"></a></div><p class="mut" id="k-stand" role="status" style="margin-top:8px"></p></div>
+  <div><h2>Geld zurück oder kündigen</h2>
+    <div class="kasten"><p><strong>Dieser Test ist kein Nachweis.</strong> Für eine Minderung brauchst du das Messverfahren der Bundesnetzagentur.</p>
+    <p>Festnetz: Desktop-App, Rechner per LAN-Kabel am Router, 30 Messungen an drei Tagen mit je einem freien Tag dazwischen. Am Ende gibt es ein Protokoll für den Anbieter.</p>
+    <p>Mobilfunk: eigene App, in der Regel 30 Messungen an fünf Tagen.</p>
+    <p><a href="https://www.breitbandmessung.de" target="_blank" rel="noopener">Zur Breitbandmessung</a></p></div>
+    <p style="margin-top:18px">Geht gar nichts mehr? Dann sofort melden. Ab dem dritten Tag Komplettausfall steht dir eine Entschädigung zu, und dafür zählt das Datum der Meldung (§ 58 TKG).</p></div>
+</div></section>
+
+<section class="fl" id="daten"><div class="in"><h2>Was mit deinen Daten passiert</h2>
+  <p>Angaben und Messungen liegen nur im Speicher deines Browsers. Sie werden an niemanden geschickt, und „Alles löschen“ entfernt sie.</p>
+  <p id="daten-extern">Erst wenn du einen Test startest oder den Anbieter erkennen lässt, spricht dein Browser mit dem Testserver von Cloudflare (USA). Cloudflare sieht dabei deine IP-Adresse und leitet daraus Anbieter und ungefähren Ort ab. Diese Seite zeigt beides an, speichert die IP aber nicht. Die Seite selbst liegt bei GitHub, das beim Abruf ebenfalls die IP-Adresse protokolliert.</p>
+</div></section>
+</main>
+<footer><div class="in mut">Gemessen wird per HTTP im Browser. Die Werte hängen auch von WLAN, Gerät und Weg zum Testserver ab.<br><a href="https://schieber.info/impressum/">Impressum</a> · <a href="https://schieber.info/privacy-policy/">Datenschutzerklärung</a></div></footer>
+<script type="module" src="app.js"></script>
+</body></html>
